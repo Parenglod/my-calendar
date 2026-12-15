@@ -15,10 +15,6 @@ class CalendarDatabase {
     final db = await openDatabase(
       p.join(directory, 'offline_calendar.db'),
       version: 2,
-      onConfigure: (db) async {
-        // Give the foreground and WorkManager isolate time to finish a write.
-        await db.execute('PRAGMA busy_timeout=10000');
-      },
       onCreate: _onCreate,
       onUpgrade: _onUpgrade,
       onOpen: _ensureSchema,
