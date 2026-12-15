@@ -35,7 +35,11 @@ class _BootstrapAppState extends State<BootstrapApp> {
         home: Scaffold(
           body: snapshot.hasError
               ? _ErrorView(
-                  message: 'Не удалось открыть локальную базу данных.',
+                      message: [
+                        'Не удалось открыть локальную базу данных.',
+                        '',
+                        snapshot.error.toString(),
+                      ].join('\n'),
                   onRetry: () => setState(() {
                     _opening = CalendarController.open();
                   }),
