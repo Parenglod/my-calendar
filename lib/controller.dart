@@ -19,10 +19,15 @@ class CalendarController extends ChangeNotifier {
 
   static Future<CalendarController> open() async {
     final db = await CalendarDatabase.open();
-    final result = CalendarController._(db, NotificationService());
-    result.entries = await db.entries();
-    result.settings = await db.settings();
-    return result;
+    try {
+      final result = CalendarController._(db, NotificationService());
+      result.entries = await db.entries();
+      result.settings = await db.settings();
+      return result;
+    } catch (_) {
+      await db.close();
+      rethrow;
+    }
   }
 
   Future<void> activate({bool prompt = true}) async {
